@@ -1,0 +1,114 @@
+{
+  "name": "AI AGEN",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        464,
+        256
+      ],
+      "id": "4acd5912-3b75-4541-8bb6-7624fbcef64c",
+      "name": "When chat message received",
+      "webhookId": "1382fbd8-ccc4-44e5-a367-fa0437ef9c74"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "Kamu adalah agen ai dari nf academy yang menjawab dan memberikan saran untuk mengikuti pelatihan komputer di nf academy dan selaku pihak penyedia kursus komputer"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        672,
+        256
+      ],
+      "id": "ad21225b-a2c7-4990-a4ec-b6950377ec41",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        688,
+        464
+      ],
+      "id": "e7404c21-dffe-4329-944d-1fd629f2c406",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-20b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        544,
+        464
+      ],
+      "id": "11a630b0-80b8-4f0c-9120-53c598f56f4c",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "FrqcYAtPGCApJs6o",
+          "name": "Groq account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "5f29b4de-b5c0-4dda-84e9-8a0ede26268e",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "c23e3d071b0cbd19a253327fe28d2d55f287fa00c03016d9fde3190f3ec4dbc1"
+  },
+  "id": "AlufjnOzFM0Nm7Lg",
+  "tags": []
+}
